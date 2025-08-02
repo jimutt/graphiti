@@ -13,8 +13,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ADD https://astral.sh/uv/install.sh /uv-installer.sh
 RUN sh /uv-installer.sh && rm /uv-installer.sh
 
+# Copy uv to a location accessible by all users
+RUN cp /root/.local/bin/uv /usr/local/bin/uv && chmod 755 /usr/local/bin/uv
+
 # Add uv to PATH
-ENV PATH="/root/.local/bin:${PATH}"
+ENV PATH="/usr/local/bin:${PATH}"
 
 # Configure uv for optimal Docker usage
 ENV UV_COMPILE_BYTECODE=1 \

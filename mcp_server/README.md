@@ -1,5 +1,25 @@
 # Graphiti MCP Server
 
+## Local Fork Changes
+
+This is a fork of the official Graphiti repository with the following local fixes applied to resolve Docker deployment issues:
+
+### 1. Fixed uv binary permissions in Dockerfile
+- **Issue**: Permission denied error when running as non-root user
+- **Fix**: Copy uv binary from `/root/.local/bin/uv` to `/usr/local/bin/uv` with proper permissions
+- **File**: `mcp_server/Dockerfile` (line 17)
+
+### 2. Updated PATH in docker-compose.yml
+- **Issue**: Docker compose overriding PATH to incorrect location
+- **Fix**: Changed PATH from `/root/.local/bin` to `/usr/local/bin`
+- **File**: `mcp_server/docker-compose.yml` (line 39)
+
+These changes allow the MCP server to run successfully in Docker without permission errors.
+
+**Note**: When using Docker Compose, ensure your `.env` file sets `NEO4J_URI=bolt://neo4j:7687` to use the Docker network service name instead of `localhost`.
+
+---
+
 Graphiti is a framework for building and querying temporally-aware knowledge graphs, specifically tailored for AI agents
 operating in dynamic environments. Unlike traditional retrieval-augmented generation (RAG) methods, Graphiti
 continuously integrates user interactions, structured and unstructured enterprise data, and external information into a
